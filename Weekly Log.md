@@ -38,6 +38,14 @@ I validated the selected data by checking for missing values, duplicate matches,
 Finally, I arranged the matches by season, team and date and created consecutive-result variables for the Markov analysis. Transitions were kept within individual seasons to avoid linking matches across summer breaks, when squads, managers and league membership may change. This produced 3,800 team-level observations and 3,700 valid transitions.
 I also used a separate Git branch and pull request to practise version control before merging the completed preparation work into the main repository.
 
+### wc 30/11/2026
+
+This week I completed the joint-distribution part of my analysis, comparing Win, Draw and Loss outcomes for home and away teams. I initially found that losing results were missing from the contingency table because the data used “Lose” while the factor level was set to “Loss”. I corrected the source code, regenerated the dataset and added checks to prevent similar issues being missed.
+The analysis found that teams won 44.2% of home matches compared with 31.9% of away matches, a difference of 12.2 percentage points. I calculated the joint and conditional probabilities and compared the observed results with those expected if venue and result were independent.
+
+The chi-squared test gave  χ²(2) = 74.45, p < 0.001, providing significant evidence that venue and match outcome are associated. Home wins occurred more often than expected under independence, while home losses occurred less often. Draws showed no meaningful difference.
+I also created a bar chart for the presentation and saved the R code, results tables and chart in GitHub through a separate branch and pull request.
+
 ## AI Use
 
 Microsoft Copilot was used to support the development of this project by helping to brainstorm and refine the research question, review the proposed analytical scope, and structure the weekly work plan. It was also used to explain R and Git concepts, provide example base R code for data preparation, suggest validation checks, and refine the wording of weekly contribution logs.
