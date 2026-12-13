@@ -96,6 +96,92 @@ win_comparison$Difference_pp <- 100 * (
 
 win_comparison
 
+#=== TEST HOME VS AWAY TRANSITION DIFFERENCES ===
+
+# Investigate whether next-match outcomes differ
+# between home and away fixtures, conditional
+# on the previous match result.
+#
+# H0: Next result and next venue are independent
+#     given the previous result.
+#
+# H1: Next result and next venue are associated
+#     given the previous result.
+#
+# Note: Repeated observations from the same teams
+# may violate the independence assumption.
+# These tests are exploratory.
+
+
+# Create function to test each previous result
+
+test_venue_difference <- function(previous_result) {
+  
+  # Filter to the selected previous result
+  subset_data <- transition_data[
+    transition_data$current_result == previous_result,
+  ]
+  
+  # Create contingency table
+  counts <- table(
+    Venue = subset_data$next_venue,
+    Next_Result = subset_data$next_result
+  )
+  
+  # Chi-squared test
+  test <- chisq.test(counts)
+  
+  # Display results
+  cat("\nPrevious result:", previous_result, "\n")
+  
+  print(counts)
+  
+  print(test)
+  
+  # Check expected frequencies
+  print(test$expected)
+  
+  # Return summary
+  data.frame(
+    Previous_Result = previous_result,
+    Chi_Squared = unname(test$statistic),
+    Degrees_Freedom = unname(test$parameter),
+    P_Value = test$p.value,
+    Min_Expected = min(test$expected)
+  )
+}
+
+
+# Run tests for each previous result
+
+test_results <- do.call(
+  rbind,
+  lapply(
+    c("Win", "Draw", "Loss"),
+    test_venue_difference
+  )
+)
+
+
+# Display summary
+print(test_results)
+
+
+# Add significance classification
+
+test_results$Significant_05 <-
+  test_results$P_Value < 0.05
+
+print(test_results)
+
+
+# Export results
+
+write.csv(
+  test_results,
+  "output/markov_venue_tests.csv",
+  row.names = FALSE
+)
 
 # === CREATE HEATMAPS===
 
