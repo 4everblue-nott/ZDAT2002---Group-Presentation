@@ -213,7 +213,7 @@ team_results$next_venue <- ave(
   team_group,
   FUN = function(x) {
     shifted_venue <- x[-1]
-    next_results <- c(shifted_venue, NA)
+    next_venue <- c(shifted_venue, NA)
     return(next_venue)
   }
 )
