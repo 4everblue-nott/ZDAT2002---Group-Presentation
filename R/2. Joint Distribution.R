@@ -116,6 +116,78 @@ independence_test$expected
 independence_test$residuals
 independence_test$p.value
 
+#=== LIMITATION OF CHI-SQUARED TEST ===
+
+# The chi-squared test assumes independent observations.
+#
+# Our dataset contains two observations per fixture:
+# one for the home team and one for the away team.
+#
+# These observations are dependent:
+# - A home win automatically means an away loss.
+# - A draw produces two draw observations.
+#
+# Therefore, the standard chi-squared p-value
+# should not be interpreted as a valid significance
+# test for this dataset.
+#
+# We retain the analysis for comparison and use
+# a binomial test as an alternative.
+
+#=== BINOMIAL TEST - ALTERNATIVE APPROACH ===
+
+# Test whether home teams win more frequently
+# than away teams in matches with a winner.
+#
+# H0: P(Home Win | Decisive Match) = 0.5
+# H1: P(Home Win | Decisive Match) != 0.5
+#
+# Each fixture is counted once.
+# Drawn matches are excluded.
+
+home_wins <- as.integer(
+  joint_counts["Home", "Win"]
+)
+
+away_wins <- as.integer(
+  joint_counts["Home", "Loss"]
+)
+
+decisive_matches <- home_wins + away_wins
+
+home_advantage_test <- binom.test(
+  x = home_wins,
+  n = decisive_matches,
+  p = 0.5,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+
+print(home_advantage_test)
+
+# Display summary
+cat("Home wins:", home_wins, "\n")
+cat("Away wins:", away_wins, "\n")
+cat("Decisive matches:", decisive_matches, "\n")
+
+cat(
+  "Home win percentage (decisive matches):",
+  round(100 * home_wins / decisive_matches, 2),
+  "%\n"
+)
+
+cat(
+  "95% confidence interval:",
+  round(100 * home_advantage_test$conf.int, 2),
+  "%\n"
+)
+
+cat(
+  "Binomial test p-value:",
+  home_advantage_test$p.value,
+  "\n"
+)
+
 #===CREATE PLOT===
 plot_probabilities <-
   t(conditional_probabilities) * 100
@@ -202,3 +274,4 @@ write.csv(
   ),
   "output/conditional_probabilities.csv"
 )
+
