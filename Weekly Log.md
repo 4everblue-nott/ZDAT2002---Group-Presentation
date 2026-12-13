@@ -46,6 +46,18 @@ The analysis found that teams won 44.2% of home matches compared with 31.9% of a
 The chi-squared test gave  χ²(2) = 74.45, p < 0.001, providing significant evidence that venue and match outcome are associated. Home wins occurred more often than expected under independence, while home losses occurred less often. Draws showed no meaningful difference.
 I also created a bar chart for the presentation and saved the R code, results tables and chart in GitHub through a separate branch and pull request.
 
+### wc 07/12/2026
+
+This week I've been working on the Markov Chain part of my analysis, looking at how results change between consecutive matches and whether playing at home makes a difference.
+
+Created transition matrices for Win, Draw and Loss, splitting these based on whether the next match was at home or away. Initially questioned whether this approach would correctly account for teams switching between home and away fixtures, but confirmed that all consecutive matches are included, regardless of venue.
+
+Results show that teams are more likely to win their next match at home, regardless of their previous result, with the difference ranging from 11.8 to 14.2 percentage points. One interesting finding was that teams who drew their previous match had a 50% probability of losing their next match away.
+
+Created heatmaps to show the results. Lost some of my R code and had to rewrite it, which initially appeared to give different results. Turned out the categories had reverted to alphabetical order rather than Win, Draw, Loss. Corrected this and confirmed the probabilities were unchanged.
+
+Analysis now complete, ready to start putting my slides together.
+
 ## AI Use
 
 Microsoft Copilot was used to support the development of this project by helping to brainstorm and refine the research question, review the proposed analytical scope, and structure the weekly work plan. It was also used to explain R and Git concepts, provide example base R code for data preparation, suggest validation checks, and refine the wording of weekly contribution logs.
